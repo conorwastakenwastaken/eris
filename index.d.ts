@@ -3847,6 +3847,7 @@ declare namespace Eris {
 
   export class RequestHandler implements SimpleJSON {
     globalBlock: boolean;
+    interactionCallbackReset: number;
     latencyRef: LatencyRef;
     options: RequestHandlerOptions;
     ratelimits: Record<string, SequentialBucket>;
