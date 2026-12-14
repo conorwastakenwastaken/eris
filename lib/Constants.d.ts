@@ -443,6 +443,7 @@ export default interface Constants {
     Banner4: "banner4";
   };
   ImageFormats: [
+    "avif",
     "jpg",
     "jpeg",
     "png",
