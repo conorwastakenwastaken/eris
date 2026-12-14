@@ -692,6 +692,7 @@ declare namespace Eris {
   // Embed
   // Omit<T, K> used to override
   interface Embed extends Omit<EmbedOptions, "footer" | "image" | "thumbnail" | "author"> {
+    audio?: EmbedAudio;
     author?: EmbedAuthor;
     components?: { id?: number; type: number; [key: string]: unknown }[];
     flags?: number;
@@ -701,6 +702,12 @@ declare namespace Eris {
     thumbnail?: EmbedImage;
     type: string;
     video?: EmbedVideo;
+  }
+  interface EmbedAudio {
+    content_type?: string;
+    description?: string;
+    proxy_url?: string;
+    url?: string;
   }
   interface EmbedAuthor extends EmbedAuthorOptions {
     proxy_icon_url?: string;
@@ -2197,7 +2204,7 @@ declare namespace Eris {
   }
   interface CreateForumThreadOptions extends CreateThreadOptions {
     appliedTags?: string[];
-    message: Omit<AdvancedMessageContent, "messageReference" | "messageReferenceID" | "tts"> & FileContent[];
+    message: Pick<AdvancedMessageContent, "allowedMentions" | "attachments" | "components" | "content" | "embeds" | "flags" | "stickerIDs">;
   }
   interface CreateThreadWithoutMessageOptions<T = AnyThreadChannel["type"]> extends CreateThreadOptions {
     invitable?: T extends PrivateThreadChannel["type"] ? boolean : never;
