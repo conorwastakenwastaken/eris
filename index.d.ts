@@ -3696,6 +3696,7 @@ declare namespace Eris {
 
   export class Message<T extends PossiblyUncachedTextableChannel = TextableChannel> extends Base {
     activity?: MessageActivity;
+    actor?: User;
     application?: MessageApplication;
     applicationID?: string;
     attachments: Attachment[];
