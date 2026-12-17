@@ -2818,7 +2818,7 @@ declare namespace Eris {
     getAutoModerationRule(guildID: string, ruleID: string): Promise<AutoModerationRule>;
     getAutoModerationRules(guildID: string): Promise<AutoModerationRule[]>;
     getBotGateway(): Promise<{ session_start_limit: { max_concurrency: number; remaining: number; reset_after: number; total: number }; shards: number; url: string }>;
-    getChannel(channelID: string, guildID: string | undefined): Exclude<AnyChannel, GroupChannel>;
+    getChannel(channelID: string, guildID?: string): Exclude<AnyChannel, GroupChannel> | undefined;
     getChannelInvites(channelID: string): Promise<Invite[]>;
     getChannelMemberPermissions(channelID: string, memberID: string, implicit?: boolean): Promise<Permission>;
     getChannelRolePermissions(channelID: string, roleID: string, implicit?: boolean): Promise<Permission>;
