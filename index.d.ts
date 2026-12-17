@@ -2645,7 +2645,6 @@ declare namespace Eris {
   export class Client extends EventEmitter {
     application?: { flags: number; id: string };
     bot: boolean;
-    channelGuildMap: Record<string, string>;
     dmChannelMap: Record<string, string>;
     dmChannels: Collection<DMChannel>;
     gatewayURL?: string;
@@ -2664,7 +2663,6 @@ declare namespace Eris {
     requestHandler: RequestHandler;
     shards: ShardManager;
     startTime: number;
-    threadGuildMap: Record<string, string>;
     unavailableGuilds: Collection<UnavailableGuild>;
     uptime: number;
     user: ExtendedUser;
@@ -2762,7 +2760,7 @@ declare namespace Eris {
       type: PermissionType,
       reason?: string
     ): Promise<void>;
-    editChannelPosition(channelID: string, position: number, options?: EditChannelPositionOptions): Promise<void>;
+    editChannelPosition(guildID: string, channelID: string, position: number, options?: EditChannelPositionOptions): Promise<void>;
     editChannelPositions(guildID: string, channelPositions: ChannelPosition[]): Promise<void>;
     editCommand<T extends ApplicationCommandTypes>(commandID: string, command: ApplicationCommandEditOptions<false, T>): Promise<ApplicationCommand<false, T>>;
     editCommandPermissions(guildID: string, commandID: string, permissions: ApplicationCommandPermissions[], reason?: string): Promise<GuildApplicationCommandPermissions>;
@@ -2827,7 +2825,7 @@ declare namespace Eris {
     getAutoModerationRule(guildID: string, ruleID: string): Promise<AutoModerationRule>;
     getAutoModerationRules(guildID: string): Promise<AutoModerationRule[]>;
     getBotGateway(): Promise<{ session_start_limit: { max_concurrency: number; remaining: number; reset_after: number; total: number }; shards: number; url: string }>;
-    getChannel(channelID: string): Exclude<AnyChannel, GroupChannel>;
+    getChannel(channelID: string, guildID?: string): Exclude<AnyChannel, GroupChannel> | undefined;
     getChannelInvites(channelID: string): Promise<Invite[]>;
     getChannelMemberPermissions(channelID: string, memberID: string, implicit?: boolean): Promise<Permission>;
     getChannelRolePermissions(channelID: string, roleID: string, implicit?: boolean): Promise<Permission>;
@@ -2922,17 +2920,17 @@ declare namespace Eris {
     getStageInstance(channelID: string): Promise<StageInstance>;
     getStickerPack(packID: string): Promise<StickerPack>;
     getStickerPacks(): Promise<{ sticker_packs: StickerPack[] }>;
-    getThreadMember(channelID: string, userID: string, withMember?: boolean): Promise<ThreadMember>;
-    getThreadMembers(channelID: string, options?: GetThreadMembersOptions): Promise<ThreadMember[]>;
+    getThreadMember(channelID: string, userID: string, withMember?: boolean, guildID?: string): Promise<ThreadMember>;
+    getThreadMembers(channelID: string, options?: GetThreadMembersOptions, guildID?: string): Promise<ThreadMember[]>;
     getVoiceRegions(guildID?: string): Promise<VoiceRegion[]>;
     getWebhook(webhookID: string, token?: string): Promise<Webhook>;
     getWebhookMessage(webhookID: string, token: string, messageID: string, threadID?: string): Promise<Message<AnyGuildTextableChannel>>;
     joinThread(channelID: string, userID?: string): Promise<void>;
-    joinVoiceChannel(channelID: string, options?: JoinVoiceChannelOptions): Promise<VoiceConnection>;
+    joinVoiceChannel(guildID: string, channelID: string, options?: JoinVoiceChannelOptions): Promise<VoiceConnection>;
     kickGuildMember(guildID: string, userID: string, reason?: string): Promise<void>;
     leaveGuild(guildID: string): Promise<void>;
     leaveThread(channelID: string, userID?: string): Promise<void>;
-    leaveVoiceChannel(channelID: string): void;
+    leaveVoiceChannel(guildID: string): void;
     off<K extends keyof ClientEvents>(event: K, listener: (...args: ClientEvents[K]) => void): this;
     off(event: string, listener: (...args: any[]) => void): this;
     once<K extends keyof ClientEvents>(event: K, listener: (...args: ClientEvents[K]) => void): this;
