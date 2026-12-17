@@ -2913,8 +2913,8 @@ declare namespace Eris {
     getStageInstance(channelID: string): Promise<StageInstance>;
     getStickerPack(packID: string): Promise<StickerPack>;
     getStickerPacks(): Promise<{ sticker_packs: StickerPack[] }>;
-    getThreadMember(channelID: string, userID: string, withMember?: boolean): Promise<ThreadMember>;
-    getThreadMembers(channelID: string, options?: GetThreadMembersOptions): Promise<ThreadMember[]>;
+    getThreadMember(channelID: string, userID: string, withMember?: boolean, guildID?: string): Promise<ThreadMember>;
+    getThreadMembers(channelID: string, options?: GetThreadMembersOptions, guildID?: string): Promise<ThreadMember[]>;
     getVoiceRegions(guildID?: string): Promise<VoiceRegion[]>;
     getWebhook(webhookID: string, token?: string): Promise<Webhook>;
     getWebhookMessage(webhookID: string, token: string, messageID: string, threadID?: string): Promise<Message<AnyGuildTextableChannel>>;
