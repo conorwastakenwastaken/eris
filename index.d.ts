@@ -2753,7 +2753,7 @@ declare namespace Eris {
       type: PermissionType,
       reason?: string
     ): Promise<void>;
-    editChannelPosition(guildID: string | undefined, channelID: string, position: number, options?: EditChannelPositionOptions): Promise<void>;
+    editChannelPosition(guildID: string, channelID: string, position: number, options?: EditChannelPositionOptions): Promise<void>;
     editChannelPositions(guildID: string, channelPositions: ChannelPosition[]): Promise<void>;
     editCommand<T extends ApplicationCommandTypes>(commandID: string, command: ApplicationCommandEditOptions<false, T>): Promise<ApplicationCommand<false, T>>;
     editCommandPermissions(guildID: string, commandID: string, permissions: ApplicationCommandPermissions[], reason?: string): Promise<GuildApplicationCommandPermissions>;
