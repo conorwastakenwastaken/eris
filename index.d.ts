@@ -191,7 +191,6 @@ declare namespace Eris {
 
   // Thread/Forum
   type AutoArchiveDuration = 60 | 1440 | 4320 | 10080;
-  type ChannelFlags = Constants["ChannelFlags"][keyof Constants["ChannelFlags"]];
   type ForumLayoutTypes = Constants["ForumLayoutTypes"][keyof Constants["ForumLayoutTypes"]];
   type SortOrderTypes = Constants["SortOrderTypes"][keyof Constants["SortOrderTypes"]];
 
@@ -447,6 +446,7 @@ declare namespace Eris {
   }
   interface EditNewsChannelOptions extends EditChannelOptionsBase {
     defaultAutoArchiveDuration?: AutoArchiveDuration | null;
+    flags?: number;
     nsfw?: boolean | null;
     parentID?: string | null;
     topic?: string | null;
@@ -458,6 +458,7 @@ declare namespace Eris {
   }
   interface EditVoiceChannelOptions extends EditChannelOptionsBase {
     bitrate?: number | null;
+    flags?: number;
     nsfw?: boolean | null;
     parentID?: string | null;
     rateLimitPerUser?: number | null;
@@ -471,7 +472,7 @@ declare namespace Eris {
     defaultReactionEmoji?: DefaultReactionEmoji | null;
     defaultSortOrder?: SortOrderTypes | null;
     defaultThreadRateLimitPerUser?: number;
-    flags?: ChannelFlags;
+    flags?: number;
     nsfw?: boolean | null;
     parentID?: string | null;
     rateLimitPerUser?: number | null;
@@ -484,7 +485,7 @@ declare namespace Eris {
     appliedTags?: string[];
     archived?: boolean;
     autoArchiveDuration?: AutoArchiveDuration;
-    flags?: ChannelFlags;
+    flags?: number;
     invitable?: boolean;
     locked?: boolean;
     name?: string;
