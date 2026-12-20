@@ -219,7 +219,7 @@ export default interface Constants {
     PREMIUM:   6;
   };
   ChannelFlags: {
-    PINNED:                      1;
+    PINNED:                      2;
     REQUIRE_TAG:                 16;
     HIDE_MEDIA_DOWNLOAD_OPTIONS: 32768;
     CHANNEL_OBFUSCATED:          131072;
