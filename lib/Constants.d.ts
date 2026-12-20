@@ -264,6 +264,10 @@ export default interface Constants {
     RADIO_GROUP:        21;
     CHECKBOX_GROUP:     22;
     CHECKBOX:           23;
+    COLLAPSIBLE:        24;
+    OVERFLOW_MENU:      25;
+    MENU_ACTION_ITEM:   26;
+    COLOR_PICKER:       28;
   };
   ContentScanMetadataFlags: {
     IS_EXPLICIT_CONTENT:  1;
@@ -575,6 +579,11 @@ export default interface Constants {
   MembershipState: {
     INVITED:  1;
     ACCEPTED: 2;
+  };
+  MenuActionItemStyles: {
+    DEFAULT: 1;
+    DANGER:  2;
+    LINK:    3;
   };
   MessageActivityTypes: {
     JOIN:         1;
