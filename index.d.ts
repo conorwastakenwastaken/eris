@@ -41,7 +41,7 @@ declare namespace Eris {
   type ApplicationCommandOptionsWithValue = ApplicationCommandOptionsAttachment | ApplicationCommandOptionsString | ApplicationCommandOptionsInteger | ApplicationCommandOptionsBoolean | ApplicationCommandOptionsUser | ApplicationCommandOptionsChannel | ApplicationCommandOptionsRole | ApplicationCommandOptionsMentionable | ApplicationCommandOptionsNumber;
   type ApplicationCommandPermissionTypes = Constants["ApplicationCommandPermissionTypes"][keyof Constants["ApplicationCommandPermissionTypes"]];
   type ApplicationCommandTypes = Constants["ApplicationCommandTypes"][keyof Constants["ApplicationCommandTypes"]];
-  type ModalSubmitInteractionDataComponent = ModalSubmitInteractionDataTextInputComponent | ModalSubmitInteractionDataSelectComponent | ModalSubmitInteractionDataRadioComponent | ModalSubmitInteractionDataCheckboxComponent;
+  type ModalSubmitInteractionDataComponent = ModalSubmitInteractionDataTextInputComponent | ModalSubmitInteractionDataSelectComponent | ModalSubmitInteractionDataRadioComponent | ModalSubmitInteractionDataCheckboxComponent | ModalSubmitInteractionDataColorPickerComponent;
 
   // Auto Moderation
   type AutoModerationActionType = Constants["AutoModerationActionTypes"][keyof Constants["AutoModerationActionTypes"]];
@@ -157,13 +157,17 @@ declare namespace Eris {
   type InviteTargetTypes = Constants["InviteTargetTypes"][keyof Constants["InviteTargetTypes"]];
 
   // Message
-  type ActionRowComponents = Button | SelectMenu;
+  type ActionRowComponents = Button | OverflowMenu | SelectMenu;
   type Button = InteractionButton | URLButton | PremiumButton;
   type ButtonStyles = Constants["ButtonStyles"][keyof Constants["ButtonStyles"]];
   type Component = ActionRow | ActionRowComponents | Section | TextDisplay | Thumbnail | MediaGallery | FileComponent | Separator | Container;
-  type MessageComponent = ActionRow | Section | TextDisplay | MediaGallery | FileComponent | Separator | Container;
   type ImageFormat = Constants["ImageFormats"][number];
+  type MenuActionItem = MenuActionItemBase & (
+    | { custom_id: string; style?: Constants["MenuActionItemStyles"]["DEFAULT" | "DANGER"]; url?: never }
+    | { custom_id?: never; style: Constants["MenuActionItemStyles"]["LINK"]; url: string }
+  );
   type MessageActivityTypes = Constants["MessageActivityTypes"][keyof Constants["MessageActivityTypes"]];
+  type MessageComponent = ActionRow | Section | TextDisplay | MediaGallery | FileComponent | Separator | Container | Collapsible;
   type MessageContent = string | AdvancedMessageContent;
   type MessageContentEdit = string | AdvancedMessageContentEdit;
   type MessageReferenceTypes = Constants["MessageReferenceTypes"][keyof Constants["MessageReferenceTypes"]];
@@ -1539,6 +1543,11 @@ declare namespace Eris {
     component_type: Constants["ComponentTypes"]["BUTTON"];
     custom_id: string;
   }
+  interface ComponentInteractionMenuActionItemData {
+    component_type: Constants["ComponentTypes"]["MENU_ACTION_ITEM"];
+    custom_id: string;
+    id: number;
+  }
   interface ComponentInteractionSelectMenuData {
     component_type: SelectMenuTypes;
     custom_id: string;
@@ -1693,6 +1702,17 @@ declare namespace Eris {
     id?: number;
     type: Constants["ComponentTypes"]["ACTION_ROW"];
   }
+  interface Collapsible {
+    id?: number;
+    items: CollapsibleItem[];
+    type: Constants["ComponentTypes"]["COLLAPSIBLE"];
+  }
+  interface CollapsibleItem {
+    components: (ActionRow | Section | TextDisplay | MediaGallery | FileComponent | Separator)[];
+    description?: string;
+    expanded?: boolean;
+    label: string;
+  }
   interface Container {
     accent_color?: number | null;
     components: (ActionRow | Section | TextDisplay | MediaGallery | FileComponent | Separator)[];
@@ -1827,6 +1847,23 @@ declare namespace Eris {
     file: Buffer | string;
     name: string;
   }
+  interface MenuActionItemBase {
+    description?: string;
+    disabled?: boolean;
+    emoji?: Partial<PartialEmoji>;
+    id?: number;
+    label: string;
+    type: Constants["ComponentTypes"]["MENU_ACTION_ITEM"];
+  }
+  interface OverflowMenu {
+    groups: OverflowMenuGroup[];
+    id?: number;
+    type: Constants["ComponentTypes"]["OVERFLOW_MENU"];
+  }
+  interface OverflowMenuGroup {
+    components: MenuActionItem[];
+    label?: string;
+  }
   interface PremiumButton {
     disabled?: boolean;
     id?: number;
@@ -1835,7 +1872,7 @@ declare namespace Eris {
     type: Constants["ComponentTypes"]["BUTTON"];
   }
   interface Section {
-    accessory: Button | Thumbnail;
+    accessory: Button | OverflowMenu | Thumbnail;
     components: TextDisplay[];
     id?: number;
     type: Constants["ComponentTypes"]["SECTION"];
@@ -2066,6 +2103,7 @@ declare namespace Eris {
     description?: string | null;
     id?: number;
     media: UnfurledMediaItem;
+    size?: 0 | 1 | 2 | 3 | 4;
     spoiler?: boolean;
     type: Constants["ComponentTypes"]["THUMBNAIL"];
   }
@@ -2262,6 +2300,13 @@ declare namespace Eris {
     required?: boolean;
     type: Constants["ComponentTypes"]["CHECKBOX_GROUP"];
   }
+  interface ColorPicker {
+    custom_id: string;
+    default?: number;
+    id?: number;
+    required?: boolean;
+    type: Constants["ComponentTypes"]["COLOR_PICKER"];
+  }
   interface FileUpload {
     custom_id: string;
     file_types?: string[];
@@ -2272,7 +2317,7 @@ declare namespace Eris {
     type: Constants["ComponentTypes"]["FILE_UPLOAD"];
   }
   interface Label {
-    component: ModalTextInput | ModalSelectMenu | FileUpload | RadioGroup | CheckboxGroup | Checkbox;
+    component: ModalTextInput | ModalSelectMenu | FileUpload | RadioGroup | CheckboxGroup | Checkbox | ColorPicker;
     description?: string;
     id?: number;
     label: string;
@@ -2283,6 +2328,12 @@ declare namespace Eris {
     id?: number;
     type: Constants["ComponentTypes"]["CHECKBOX"];
     value: boolean;
+  }
+  interface ModalSubmitInteractionDataColorPickerComponent {
+    custom_id: string;
+    id: number;
+    type: Constants["ComponentTypes"]["COLOR_PICKER"];
+    value: number | null;
   }
   interface ModalSubmitInteractionDataComponents {
     components: ModalSubmitInteractionDataComponent[];
@@ -3568,7 +3619,7 @@ declare namespace Eris {
   export class ComponentInteraction<T extends PossiblyUncachedTextableChannel = TextableChannel> extends Interaction {
     appPermissions?: Permission;
     channel: T;
-    data: ComponentInteractionButtonData | ComponentInteractionSelectMenuData;
+    data: ComponentInteractionButtonData | ComponentInteractionMenuActionItemData | ComponentInteractionSelectMenuData;
     guildID: T extends AnyGuildChannel ? string : undefined;
     member: T extends AnyGuildChannel ? Member : undefined;
     message: Message<T>;
