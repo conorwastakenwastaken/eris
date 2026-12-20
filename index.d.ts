@@ -3740,6 +3740,7 @@ declare namespace Eris {
     guildBanner?: string | null;
     guildBannerURL: string | null;
     guildCollectibles?: UserCollectibles | null;
+    guildTagBadgeURL: string | null;
     highestRole: string;
     id: string;
     joinedAt: number | null;
@@ -3765,6 +3766,7 @@ declare namespace Eris {
     ban(deleteMessageDays?: number, reason?: string): Promise<void>;
     dynamicAvatarURL(format?: ImageFormat, size?: number): string;
     dynamicGuildBannerURL(format?: ImageFormat, size?: number): string | null;
+    dynamicGuildTagBadgeURL(format?: ImageFormat, size?: number): string | null;
     edit(options: MemberOptions, reason?: string): Promise<void>;
     kick(reason?: string): Promise<void>;
     removeRole(roleID: string, reason?: string): Promise<void>;
@@ -4217,6 +4219,7 @@ declare namespace Eris {
     defaultAvatarURL: string;
     discriminator: string;
     globalName: string | null;
+    guildTagBadgeURL: string | null;
     id: string;
     mention: string;
     primaryGuild?: UserPrimaryGuild | null;
@@ -4228,6 +4231,7 @@ declare namespace Eris {
     constructor(data: BaseData, client: Client);
     dynamicAvatarURL(format?: ImageFormat, size?: number): string;
     dynamicBannerURL(format?: ImageFormat, size?: number): string | null;
+    dynamicGuildTagBadgeURL(format?: ImageFormat, size?: number): string | null;
     getDMChannel(): Promise<DMChannel>;
   }
 
