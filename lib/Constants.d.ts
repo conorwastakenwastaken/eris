@@ -223,6 +223,7 @@ export default interface Constants {
     REQUIRE_TAG:                 16;
     HIDE_MEDIA_DOWNLOAD_OPTIONS: 32768;
     CHANNEL_OBFUSCATED:          131072;
+    IS_SPOILER_CHANNEL:          2097152;
   };
   ChannelTypes: {
     GUILD_TEXT:           0;
