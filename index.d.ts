@@ -137,7 +137,7 @@ declare namespace Eris {
   type AnyInteraction = PingInteraction | CommandInteraction | ComponentInteraction | AutocompleteInteraction | ModalSubmitInteraction;
   type InteractionCallbackData = InteractionAutocomplete | InteractionContent | InteractionModal;
   type InteractionContent = Pick<WebhookPayload, "content" | "embeds" | "allowedMentions" | "tts" | "flags" | "components" | "poll">;
-  type InteractionContentEdit = Pick<WebhookPayload, "content" | "embeds" | "allowedMentions" | "components" | "poll">;
+  type InteractionContentEdit = Pick<WebhookPayload, "attachments" | "content" | "embeds" | "allowedMentions" | "components" | "flags" | "poll">;
   type InteractionDataOptions = InteractionDataOptionsSubCommand | InteractionDataOptionsSubCommandGroup | InteractionDataOptionsWithValue;
   type InteractionDataOptionsBoolean = InteractionDataOptionWithValue<Constants["ApplicationCommandOptionTypes"]["BOOLEAN"], boolean>;
   type InteractionDataOptionsChannel = InteractionDataOptionWithValue<Constants["ApplicationCommandOptionTypes"]["CHANNEL"], string>;
@@ -424,7 +424,7 @@ declare namespace Eris {
     position?: number;
   }
   interface CreateChannelOptions {
-    availableTags?: ForumTag[];
+    availableTags?: ForumTagOptions[];
     bitrate?: number;
     defaultAutoArchiveDuration?: AutoArchiveDuration;
     defaultForumLayout?: ForumLayoutTypes;
@@ -466,7 +466,7 @@ declare namespace Eris {
     videoQualityMode?: VideoQualityMode | null;
   }
   interface EditMediaChannelOptions extends EditChannelOptionsBase {
-    availableTags?: ForumTag[];
+    availableTags?: ForumTagOptions[];
     defaultAutoArchiveDuration?: AutoArchiveDuration | null;
     defaultReactionEmoji?: DefaultReactionEmoji | null;
     defaultSortOrder?: SortOrderTypes | null;
@@ -1790,23 +1790,22 @@ declare namespace Eris {
     roles?: boolean | string[];
     users?: boolean | string[];
   }
-  interface Attachment extends PartialAttachment {
+  interface Attachment extends Omit<PartialAttachment, "is_spoiler"> {
     application?: Partial<OAuthApplicationInfo>;
     clip_created_at?: string;
     clip_participants?: PartialUser[];
     content_type?: string;
-    duration_secs?: number;
     ephemeral?: boolean;
     filename: string;
     flags?: number;
-    height?: number;
+    height?: number | null;
     id: string;
+    placeholder?: string;
+    placeholder_version?: number;
     proxy_url: string;
     size: number;
-    title?: string;
     url: string;
-    waveform?: string;
-    width?: number;
+    width?: number | null;
   }
   interface ButtonBase {
     disabled?: boolean;
@@ -1961,9 +1960,12 @@ declare namespace Eris {
   }
   interface PartialAttachment {
     description?: string;
+    duration_secs?: number;
     filename?: string;
     id: string | number;
     is_spoiler?: boolean;
+    title?: string;
+    waveform?: string;
   }
   interface Poll {
     allow_multiselect: boolean;
@@ -1977,8 +1979,12 @@ declare namespace Eris {
     answer_id: number;
     poll_media: PollMedia;
   }
-  interface PollCreateOptions extends Omit<Poll, "expiry" | "results"> {
-    duration: number;
+  interface PollCreateOptions {
+    allow_multiselect?: boolean;
+    answers: Pick<PollAnswer, "poll_media">[];
+    duration?: number;
+    layout_type?: PollLayoutTypes;
+    question: Poll["question"];
   }
   interface PollMedia {
     emoji?: PartialEmoji;
@@ -2092,18 +2098,25 @@ declare namespace Eris {
     assets?: {
       large_image?: string;
       large_text?: string;
+      large_url?: string;
       small_image?: string;
       small_text?: string;
+      small_url?: string;
+      invite_cover_image?: string;
       [key: string]: unknown;
     };
+    buttons?: string[];
     created_at: number;
     details?: string;
+    details_url?: string;
     emoji?: { animated?: boolean; id?: string; name: string };
     flags?: number;
     instance?: boolean;
     party?: { id?: string; size?: [number, number] };
     secrets?: { join?: string; match?: string; spectate?: string };
     state?: string;
+    state_url?: string;
+    status_display_type?: 0 | 1 | 2;
     timestamps?: { end?: number; start: number };
     type: T;
     // the stuff attached to this object apparently varies even more than documented, so...
@@ -2124,6 +2137,7 @@ declare namespace Eris {
   interface ClientStatus {
     desktop: UserStatus;
     mobile: UserStatus;
+    vr?: UserStatus;
     web: UserStatus;
   }
   interface Presence {
@@ -2214,10 +2228,14 @@ declare namespace Eris {
     emoji_id?: string;
     emoji_name?: string;
   }
-  interface ForumTag extends DefaultReactionEmoji {
+  interface ForumTagOptions extends DefaultReactionEmoji {
+    id?: string;
+    moderated?: boolean;
+    name: string;
+  }
+  interface ForumTag extends ForumTagOptions {
     id: string;
     moderated: boolean;
-    name: string;
   }
   interface GetArchivedThreadsOptions {
     before?: Date;
