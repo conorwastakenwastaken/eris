@@ -434,14 +434,17 @@ declare namespace Eris {
     defaultReactionEmoji?: DefaultReactionEmoji;
     defaultSortOrder?: SortOrderTypes;
     defaultThreadRateLimitPerUser?: number;
+    flags?: number;
     nsfw?: boolean;
     parentID?: string;
     permissionOverwrites?: Overwrite[];
     position?: number;
     rateLimitPerUser?: number;
     reason?: string;
+    rtcRegion?: string | null;
     topic?: string;
     userLimit?: number;
+    videoQualityMode?: VideoQualityMode;
   }
   interface EditChannelOptionsBase {
     name?: string;
