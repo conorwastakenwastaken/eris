@@ -160,7 +160,7 @@ declare namespace Eris {
   type ActionRowComponents = Button | OverflowMenu | SelectMenu;
   type Button = InteractionButton | URLButton | PremiumButton;
   type ButtonStyles = Constants["ButtonStyles"][keyof Constants["ButtonStyles"]];
-  type Component = ActionRow | ActionRowComponents | Section | TextDisplay | Thumbnail | MediaGallery | FileComponent | Separator | Container;
+  type Component = ActionRow | ActionRowComponents | Section | TextDisplay | Thumbnail | MediaGallery | FileComponent | Separator | Container | Collapsible;
   type ImageFormat = Constants["ImageFormats"][number];
   type MenuActionItem = MenuActionItemBase & (
     | { custom_id: string; style?: Constants["MenuActionItemStyles"]["DEFAULT" | "DANGER"]; url?: never }
@@ -1715,7 +1715,7 @@ declare namespace Eris {
   }
   interface Container {
     accent_color?: number | null;
-    components: (ActionRow | Section | TextDisplay | MediaGallery | FileComponent | Separator)[];
+    components: (ActionRow | Section | TextDisplay | MediaGallery | FileComponent | Separator | Collapsible)[];
     id?: number;
     spoiler?: boolean;
     type: Constants["ComponentTypes"]["CONTAINER"];
