@@ -3685,7 +3685,7 @@ declare namespace Eris {
 
   // If CT (count) is "withMetadata", it will not have count properties
   export class Invite<CT extends "withMetadata" | "withCount" | "withoutCount" = "withMetadata", CH extends InviteChannel = InviteChannel> extends Base {
-    channel: CH;
+    channel: CH | null;
     code: string;
     // @ts-ignore: Property is only not null when invite metadata is supplied
     createdAt: CT extends "withMetadata" ? number : null;
@@ -3699,6 +3699,7 @@ declare namespace Eris {
           ? Guild // If the invite channel is not partial
           : Guild | Uncached | undefined; // If the invite channel is partial
 
+    guildScheduledEvent?: GuildScheduledEvent;
     inviter?: User;
     maxAge: CT extends "withMetadata" ? number : null;
     maxUses: CT extends "withMetadata" ? number : null;
@@ -3707,6 +3708,8 @@ declare namespace Eris {
     roles: InviteRole[];
     /** @deprecated */
     stageInstance: CH extends StageChannel ? InviteStageInstance : null;
+    targetApplication: (Partial<OAuthApplicationInfo> & Pick<OAuthApplicationInfo, "id">) | null;
+    targetApplicationID: string | null;
     temporary: CT extends "withMetadata" ? boolean : null;
     type?: 0 | 1 | 2;
     uses: CT extends "withMetadata" ? number : null;
