@@ -544,8 +544,8 @@ declare namespace Eris {
     /** @deprecated */
     getPins(options?: undefined): Promise<Message[]>;
     getPins(options: GetPinsOptions): Promise<GetPinsResponse>;
-    pinMessage(messageID: string): Promise<void>;
-    unpinMessage(messageID: string): Promise<void>;
+    pinMessage(messageID: string, reason?: string): Promise<void>;
+    unpinMessage(messageID: string, reason?: string): Promise<void>;
   }
   interface GetPinsResponse {
     hasMore: boolean;
@@ -2801,7 +2801,7 @@ declare namespace Eris {
     deleteGuildCommand(guildID: string, commandID: string): Promise<void>;
     deleteGuildDiscoverySubcategory(guildID: string, categoryID: string, reason?: string): Promise<void>;
     deleteGuildEmoji(guildID: string, emojiID: string, reason?: string): Promise<void>;
-    deleteGuildIntegration(guildID: string, integrationID: string): Promise<void>;
+    deleteGuildIntegration(guildID: string, integrationID: string, reason?: string): Promise<void>;
     deleteGuildScheduledEvent(guildID: string, eventID: string): Promise<void>;
     deleteGuildSoundboardSound(guildID: string, soundID: string, reason?: string): Promise<void>;
     deleteGuildSticker(guildID: string, stickerID: string, reason?: string): Promise<void>;
@@ -3007,7 +3007,7 @@ declare namespace Eris {
     off(event: string, listener: (...args: any[]) => void): this;
     once<K extends keyof ClientEvents>(event: K, listener: (...args: ClientEvents[K]) => void): this;
     once(event: string, listener: (...args: any[]) => void): this;
-    pinMessage(channelID: string, messageID: string): Promise<void>;
+    pinMessage(channelID: string, messageID: string, reason?: string): Promise<void>;
     pruneMembers(guildID: string, options?: PruneMemberOptions): Promise<number>;
     purgeChannel(channelID: string, options: PurgeChannelOptions): Promise<number>;
     /** @deprecated */
@@ -3035,7 +3035,7 @@ declare namespace Eris {
     syncGuildIntegration(guildID: string, integrationID: string): Promise<void>;
     syncGuildTemplate(guildID: string, code: string): Promise<GuildTemplate>;
     unbanGuildMember(guildID: string, userID: string, reason?: string): Promise<void>;
-    unpinMessage(channelID: string, messageID: string): Promise<void>;
+    unpinMessage(channelID: string, messageID: string, reason?: string): Promise<void>;
     validateDiscoverySearchTerm(term: string): Promise<{ valid: boolean }>;
     on<K extends keyof ClientEvents>(event: K, listener: (...args: ClientEvents[K]) => void): this;
     on(event: string, listener: (...args: any[]) => void): this;
@@ -3164,12 +3164,12 @@ declare namespace Eris {
     /** @deprecated */
     getPins(): Promise<Message<this>[]>;
     getPins(options: GetPinsOptions): Promise<GetPinsResponse>;
-    pinMessage(messageID: string): Promise<void>;
+    pinMessage(messageID: string, reason?: string): Promise<void>;
     removeMessageReaction(messageID: string, reaction: string): Promise<void>;
     /** @deprecated */
     removeMessageReaction(messageID: string, reaction: string, userID?: string): Promise<void>;
     sendTyping(): Promise<void>;
-    unpinMessage(messageID: string): Promise<void>;
+    unpinMessage(messageID: string, reason?: string): Promise<void>;
     unsendMessage(messageID: string): Promise<void>;
   }
 
@@ -3309,7 +3309,7 @@ declare namespace Eris {
     deleteCommand(commandID: string): Promise<void>;
     deleteDiscoverySubcategory(categoryID: string, reason?: string): Promise<void>;
     deleteEmoji(emojiID: string, reason?: string): Promise<void>;
-    deleteIntegration(integrationID: string): Promise<void>;
+    deleteIntegration(integrationID: string, reason?: string): Promise<void>;
     deleteRole(roleID: string): Promise<void>;
     deleteScheduledEvent(eventID: string): Promise<void>;
     deleteSoundboardSound(soundID: string, reason?: string): Promise<void>;
@@ -3459,7 +3459,7 @@ declare namespace Eris {
     type: GuildIntegrationTypes;
     user?: User;
     constructor(data: BaseData, guild: Guild | Uncached, client?: Client);
-    delete(): Promise<void>;
+    delete(reason?: string): Promise<void>;
   }
 
   export class GuildPreview extends Base {
@@ -3833,11 +3833,11 @@ declare namespace Eris {
     getReaction(reaction: string, options?: GetMessageReactionOptions): Promise<User[]>;
     /** @deprecated */
     getReaction(reaction: string, limit?: number, before?: string, after?: string): Promise<User[]>;
-    pin(): Promise<void>;
+    pin(reason?: string): Promise<void>;
     removeReaction(reaction: string, userID?: string): Promise<void>;
     removeReactionEmoji(reaction: string): Promise<void>;
     removeReactions(): Promise<void>;
-    unpin(): Promise<void>;
+    unpin(reason?: string): Promise<void>;
   }
 
   export class ModalSubmitInteraction<T extends PossiblyUncachedTextableChannel = TextableChannel> extends Interaction {
@@ -4159,8 +4159,8 @@ declare namespace Eris {
     getPins(): Promise<Message<this>[]>;
     getPins(options: GetPinsOptions): Promise<GetPinsResponse>;
     getWebhooks(): Promise<Webhook[]>;
-    pinMessage(messageID: string): Promise<void>;
-    unpinMessage(messageID: string): Promise<void>;
+    pinMessage(messageID: string, reason?: string): Promise<void>;
+    unpinMessage(messageID: string, reason?: string): Promise<void>;
   }
 
   export class ThreadChannel extends GuildTextableChannel implements Pinnable {
@@ -4182,8 +4182,8 @@ declare namespace Eris {
     getPins(options: GetPinsOptions): Promise<GetPinsResponse>;
     join(userID?: string): Promise<void>;
     leave(userID?: string): Promise<void>;
-    pinMessage(messageID: string): Promise<void>;
-    unpinMessage(messageID: string): Promise<void>;
+    pinMessage(messageID: string, reason?: string): Promise<void>;
+    unpinMessage(messageID: string, reason?: string): Promise<void>;
   }
 
   export class ThreadMember extends Base {
