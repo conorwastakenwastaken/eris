@@ -1488,8 +1488,10 @@ declare namespace Eris {
     description: string;
     welcomeChannels: WelcomeChannel[];
   }
-  interface WelcomeScreenOptions extends WelcomeScreen {
-    enabled: boolean;
+  interface WelcomeScreenOptions {
+    description?: string | null;
+    enabled?: boolean;
+    welcomeChannels?: WelcomeChannel[];
   }
   interface Widget extends Omit<WidgetOptions, "channelID" | "reason"> {
     channel_id: string | null;
@@ -2857,7 +2859,7 @@ declare namespace Eris {
     editGuildTemplate(guildID: string, code: string, options: GuildTemplateOptions): Promise<GuildTemplate>;
     editGuildVanity(guildID: string, code: string | null): Promise<GuildVanity>;
     editGuildVoiceState(guildID: string, options: VoiceStateOptions, userID?: string): Promise<void>;
-    editGuildWelcomeScreen(guildID: string, options: WelcomeScreenOptions): Promise<WelcomeScreen>;
+    editGuildWelcomeScreen(guildID: string, options?: WelcomeScreenOptions): Promise<WelcomeScreen>;
     editGuildWidget(guildID: string, options: WidgetOptions): Promise<Widget>;
     editInviteTargetUsers(inviteID: string, file: FileContent): Promise<void>;
     editMessage(channelID: string, messageID: string, content: MessageContentEdit): Promise<Message>;
@@ -3341,7 +3343,7 @@ declare namespace Eris {
     editTemplate(code: string, options: GuildTemplateOptions): Promise<GuildTemplate>;
     editVanity(code: string | null): Promise<GuildVanity>;
     editVoiceState(options: VoiceStateOptions, userID?: string): Promise<void>;
-    editWelcomeScreen(options: WelcomeScreenOptions): Promise<WelcomeScreen>;
+    editWelcomeScreen(options?: WelcomeScreenOptions): Promise<WelcomeScreen>;
     editWidget(options: WidgetOptions): Promise<Widget>;
     fetchAllMembers(timeout?: number): Promise<number>;
     fetchMembers(options?: RequestGuildMembersOptions): Promise<Member[]>;
