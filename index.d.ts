@@ -1183,11 +1183,12 @@ declare namespace Eris {
     url: string;
   }
   interface RequestMembersPromise {
+    guildID: string;
     members: Member[];
-    received: number;
+    received: Set<number>;
     reject: (error: Error) => void;
     res: (value: Member[]) => void;
-    timeout: NodeJS.Timeout;
+    timeout: NodeJS.Timeout | null;
   }
   interface RequestSoundboardSoundsPromise {
     res: (value: Record<string, SoundboardSound[]>) => void;
@@ -3978,8 +3979,6 @@ declare namespace Eris {
     connectTimeout: NodeJS.Timeout | null;
     discordServerTrace?: string[];
     getAllUsersCount: Record<string, boolean>;
-    getAllUsersLength: number;
-    getAllUsersQueue: string;
     globalBucket: Bucket;
     guildCreateTimeout: NodeJS.Timeout | null;
     heartbeatInterval: NodeJS.Timeout | null;
@@ -4012,7 +4011,7 @@ declare namespace Eris {
     emit(event: string, ...args: any[]): void;
     emit<K extends keyof ShardEvents>(event: K, ...args: ShardEvents[K]): boolean;
     emit(event: string, ...args: any[]): boolean;
-    getGuildMembers(guildID: string, timeout: number): void;
+    getGuildMembers(guildID: string, options?: number | RequestGuildMembersOptions): void;
     hardReset(): void;
     heartbeat(normal?: boolean): void;
     identify(): void;
@@ -4028,7 +4027,7 @@ declare namespace Eris {
     restartGuildCreateTimeout(): void;
     resume(): void;
     sendStatusUpdate(): void;
-    sendWS(op: number, _data: Record<string, unknown>, priority?: boolean): void;
+    sendWS(op: number, _data: Record<string, unknown>, priority?: boolean, onSent?: () => void): boolean;
     wsEvent(packet: Required<RawPacket>): void;
     on<K extends keyof ShardEvents>(event: K, listener: (...args: ShardEvents[K]) => void): this;
     on(event: string, listener: (...args: any[]) => void): this;
