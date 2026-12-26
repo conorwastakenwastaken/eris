@@ -257,11 +257,8 @@ declare namespace Eris {
   interface ApplicationCommandEditOptions<T extends boolean, U = ApplicationCommandTypes> {
     contexts?: T extends true ? never : (0 | 1 | 2)[] | null;
     defaultMemberPermissions?: bigint | number | string | Permission | null;
-    /** @deprecated */
-    defaultPermission?: boolean;
     description?: U extends Constants["ApplicationCommandTypes"]["CHAT_INPUT"] | Constants["ApplicationCommandTypes"]["PRIMARY_ENTRY_POINT"] ? string : "" | void;
     descriptionLocalizations?: U extends Constants["ApplicationCommandTypes"]["CHAT_INPUT"] | Constants["ApplicationCommandTypes"]["PRIMARY_ENTRY_POINT"] ? Partial<Record<LocaleStrings, string>> | null : null;
-    dmPermission?: T extends true ? never : boolean | null;
     handler?: T extends true ? never : 1 | 2;
     integrationTypes?: T extends true ? never : (0 | 1)[];
     name?: string;
