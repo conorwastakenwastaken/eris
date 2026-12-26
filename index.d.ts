@@ -2937,8 +2937,8 @@ declare namespace Eris {
     getGuildWidget(guildID: string): Promise<WidgetData>;
     getGuildWidgetImageURL(guildID: string, style?: GuildWidgetStyles): string;
     getGuildWidgetSettings(guildID: string): Promise<Widget>;
-    getInvite(inviteID: string, withCounts?: false, withExpiration?: boolean | string, guildScheduledEventID?: string): Promise<Invite<"withoutCount">>;
-    getInvite(inviteID: string, withCounts: true, withExpiration?: boolean, guildScheduledEventID?: string): Promise<Invite<"withCount">>;
+    getInvite(inviteID: string, withCounts?: false, guildScheduledEventID?: string): Promise<Invite<"withoutCount">>;
+    getInvite(inviteID: string, withCounts: true, guildScheduledEventID?: string): Promise<Invite<"withCount">>;
     getInviteTargetUsers(inviteID: string): Promise<string>;
     getInviteTargetUsersJobStatus(inviteID: string): Promise<InviteTargetUsersJobStatus>;
     getJoinedPrivateArchivedThreads(channelID: string, options?: GetArchivedThreadsOptions): Promise<ListedChannelThreads<PrivateThreadChannel>>;
