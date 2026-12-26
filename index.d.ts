@@ -2856,8 +2856,6 @@ declare namespace Eris {
     editGuildWidget(guildID: string, options: WidgetOptions): Promise<Widget>;
     editInviteTargetUsers(inviteID: string, file: FileContent): Promise<void>;
     editMessage(channelID: string, messageID: string, content: MessageContentEdit): Promise<Message>;
-    /** @deprecated */
-    editNickname(guildID: string, nick: string, reason?: string): Promise<void>;
     editRole(guildID: string, roleID: string, options: RoleOptions, reason?: string): Promise<Role>; // TODO not all options are available?
     editRoleConnectionMetadataRecords(data: ApplicationRoleConnectionMetadata[]): Promise<ApplicationRoleConnectionMetadata[]>;
     editRolePosition(guildID: string, roleID: string, position: number): Promise<void>;
@@ -3322,8 +3320,6 @@ declare namespace Eris {
     editEmoji(emojiID: string, options: { name: string; roles?: string[] }, reason?: string): Promise<Emoji>;
     editIncidentActions(options: EditGuildIncidentActionsOptions): Promise<GuildIncidentsData>;
     editMember(memberID: string, options: MemberOptions, reason?: string): Promise<Member>;
-    /** @deprecated */
-    editNickname(nick: string): Promise<void>;
     editOnboarding(options: GuildOnboardingOptions, reason?: string): Promise<GuildOnboarding>;
     editRole(roleID: string, options: RoleOptions): Promise<Role>;
     editRolePositions(rolePositions: RolePosition[], reason?: string): Promise<Role[]>;
