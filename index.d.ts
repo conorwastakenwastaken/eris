@@ -1046,7 +1046,7 @@ declare namespace Eris {
     guildEmojisUpdate: [guild: PossiblyUncachedGuild, emojis: Emoji[], oldEmojis: Emoji[] | null];
     guildIntegrationsUpdate: [guild: PossiblyUncachedGuild];
     guildMemberAdd: [guild: Guild, member: Member];
-    guildMemberChunk: [guild: Guild, member: Member[]];
+    guildMemberChunk: [guild: Guild, members: Member[], notFound: string[]];
     guildMemberRemove: [guild: Guild, member: Member | MemberPartial];
     guildMemberUpdate: [guild: Guild, member: Member, oldMember: OldMember | null];
     guildRoleCreate: [guild: Guild, role: Role];
